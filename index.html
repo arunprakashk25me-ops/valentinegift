@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Valentine 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: #2b0033;
+    color: white;
+}
+
+/* Butterfly Animation */
+.butterfly {
+    position: fixed;
+    font-size: 22px;
+    animation: fly 12s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes fly {
+    0% { transform: translateY(110vh) translateX(0); }
+    100% { transform: translateY(-10vh) translateX(100px); }
+}
+
+/* Page Sections */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Page Colors */
+#page1 { background: radial-gradient(circle, #4b0082, #1a001f); }
+#page2 { background: radial-gradient(circle, #3a0050, #140018); }
+#page3 { background: #000; display:none; }
+
+/* Heart Button */
+.heart {
+    font-size: 130px;
+    cursor: pointer;
+    position: relative;
+}
+
+.heart span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Rectangle Button */
+.rect-btn {
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #2b0033;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Video styling */
+.video-wrapper {
+    width: 90%;
+    max-width: 900px;
+    aspect-ratio: 16/9;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="yoursong.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <div class="heart" onclick="showPage2()">💜
+        <span>CLICK HERE</span>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page" style="display:none;">
+    <h1>LUV YEWW LOTZZ BABIEE 💜</h1>
+
+    <p>HAPPY VALENTINE’S DAY MY DEAR,<br>
+    I DON’T NEED FEBRUARY 14 TO LOVE YOU — MY HEART CELEBRATES YOU DAILY</p>
+
+    <p>EVEN IN MY SILENCE, MY HEART SPEAKS ONLY ABOUT YOU</p>
+
+    <p>YOU TURNED MY ORDINARY LIFE INTO A BEAUTIFUL STORY</p>
+
+    <div class="rect-btn" onclick="showPage3()">CLICK HERE</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="video-wrapper">
+        <video controls autoplay>
+            <source src="yourvideo.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+// butterflies
+for (let i = 0; i < 25; i++) {
+    let b = document.createElement("div");
+    b.className = "butterfly";
+    b.innerHTML = "🦋";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.animationDuration = (8 + Math.random()*6) + "s";
+    document.body.appendChild(b);
+}
+
+function showPage2() {
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="flex";
+}
+
+function showPage3() {
+    document.getElementById("page2").style.display="none";
+    document.getElementById("page3").style.display="flex";
+}
+</script>
+
+</body>
+</html>
